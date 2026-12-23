@@ -1,77 +1,36 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { ThemeProvider } from "next-themes";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], axes: ["wdth"] });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const description =
+  "Akshaykumar Gunari writes Linux kernel drivers for data center switches at HPE Juniper Networks. Work, projects, research papers and contact details.";
 
 export const metadata: Metadata = {
-  title: "Explore with AK | Akshaykumar Gunari",
-  description:
-    "Explore with AK — Personal portfolio and knowledge base of Akshaykumar Gunari. Linux Kernel Development, AI/ML, Computer Vision, and Mathematics.",
-  keywords: [
-    "Akshaykumar Gunari",
-    "Explore with AK",
-    "Linux Kernel",
-    "Device Drivers",
-    "AI/ML",
-    "Computer Vision",
-    "Mathematics",
-    "Portfolio",
-  ],
+  metadataBase: new URL("https://akshaykumar-gunari.github.io"),
+  title: "Akshaykumar Gunari",
+  description,
   authors: [{ name: "Akshaykumar Gunari" }],
+  alternates: { canonical: "/ak-portfolio/" },
   openGraph: {
-    title: "Explore with AK | Akshaykumar Gunari",
-    description:
-      "Linux Kernel Development, AI/ML, Computer Vision, and Mathematics — all in one place.",
+    title: "Akshaykumar Gunari, Linux kernel engineer",
+    description,
     type: "website",
-    url: "https://akshaykumar-gunari.github.io/Portfolio/",
+    url: "/ak-portfolio/",
   },
+  twitter: { card: "summary_large_image" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+const setTheme = `try{const t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch{}`;
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
+    <html lang="en" className={archivo.variable} suppressHydrationWarning>
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              try {
-                const theme = localStorage.getItem('theme');
-                if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                  document.documentElement.classList.add('dark');
-                }
-              } catch (e) {}
-            `,
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: setTheme }} />
       </head>
-      <body className="min-h-full flex flex-col bg-background text-foreground transition-colors duration-300">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem
-          disableTransitionOnChange={false}
-        >
-          {children}
-        </ThemeProvider>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
