@@ -1,20 +1,22 @@
-import type { Metadata } from "next";
-import { Archivo } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import Providers from "@/components/Providers";
 import "./globals.css";
 
-const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], axes: ["wdth"] });
+const sans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 const description =
-  "Akshaykumar Gunari writes Linux kernel drivers for data center switches at HPE Juniper Networks. Work, projects, research papers and contact details.";
+  "Akshaykumar Gunari builds Linux kernel drivers and SONiC for data center switches at HPE Juniper Networks. Experience, projects, research papers and contact details.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://akshaykumar-gunari.github.io"),
-  title: "Akshaykumar Gunari",
+  title: "Akshaykumar Gunari | Explore with AK",
   description,
   authors: [{ name: "Akshaykumar Gunari" }],
   alternates: { canonical: "/ak-portfolio/" },
   openGraph: {
-    title: "Akshaykumar Gunari, Linux kernel engineer",
+    title: "Akshaykumar Gunari, systems software engineer",
     description,
     type: "website",
     url: "/ak-portfolio/",
@@ -22,15 +24,19 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-const setTheme = `try{const t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch{}`;
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#0d0e15" },
+    { media: "(prefers-color-scheme: light)", color: "#f7f9fc" },
+  ],
+};
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={archivo.variable} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: setTheme }} />
-      </head>
-      <body>{children}</body>
+    <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable} antialiased`}>
+      <body>
+        <Providers>{children}</Providers>
+      </body>
     </html>
   );
 }

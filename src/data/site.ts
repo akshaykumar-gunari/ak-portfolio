@@ -1,6 +1,9 @@
 export const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
+export const RESUME = `${BASE}/resume.pdf`;
 
 export const EMAIL = "akshaygunari@gmail.com";
+export const PHONE = { label: "+91 74116 80079", href: "tel:+917411680079" };
+export const BLOG = "https://akshaykumar-gunari.github.io/explore-with-ak/";
 export const LINKS = {
   github: "https://github.com/akshaykumar-gunari",
   linkedin: "https://www.linkedin.com/in/akshaykumar-gunari-59b132167/",
@@ -8,20 +11,15 @@ export const LINKS = {
   scholar: "https://scholar.google.com/citations?user=YK46t9IAAAAJ",
 };
 
-/** Every project and milestone is tagged with one of these; each has a fibre colour. */
 export type Field = "kernel" | "firmware" | "vision";
-export const FIELD_NAMES: Record<Field, string> = {
-  kernel: "Kernel and platform",
-  firmware: "Firmware and RTOS",
-  vision: "Vision research",
-};
 
 export const NAV = [
-  ["work", "Work"],
-  ["projects", "Projects"],
-  ["research", "Research"],
+  ["about", "About"],
   ["skills", "Skills"],
-  ["writing", "Writing"],
-  ["timeline", "Timeline"],
+  ["experience", "Experience"],
+  ["projects", "Projects"],
+  ["publications", "Research"],
+  ["milestones", "Milestones"],
+  ["blog", "Blog"],
   ["contact", "Contact"],
 ] as const;

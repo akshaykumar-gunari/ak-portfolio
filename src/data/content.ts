@@ -1,30 +1,17 @@
 import type { Field } from "./site";
 
-export const fields: { field: Field; text: string }[] = [
-  {
-    field: "kernel",
-    text: "Linux drivers and SONiC for QFX-5K switches at HPE Juniper Networks. Before that, DMA and NTB drivers for AMD servers.",
-  },
-  {
-    field: "firmware",
-    text: "Zephyr RTOS and sensor firmware on an ARM Cortex-M4 co-processor, from device tree to data reaching the OS.",
-  },
-  {
-    field: "vision",
-    text: "Four papers and a patent filing on clustering, attention and 3D point clouds, plus an M.Tech in AI and ML from BITS Pilani.",
-  },
-];
-
 export const jobs: {
   company: string;
   place: string;
   span: string;
+  kind: "industry" | "research";
   roles: { title: string; dates: string; points: string[] }[];
 }[] = [
   {
     company: "HPE Juniper Networks",
     place: "Bangalore",
     span: "2024 to now",
+    kind: "industry",
     roles: [
       {
         title: "Software Engineer 3",
@@ -48,6 +35,7 @@ export const jobs: {
     company: "AMD",
     place: "Bangalore",
     span: "2021 to 2024",
+    kind: "industry",
     roles: [
       {
         title: "System Software Designer 2",
@@ -71,6 +59,7 @@ export const jobs: {
     company: "Centre of Excellence in Visual Intelligence",
     place: "KLE Tech, Hubli",
     span: "2021",
+    kind: "research",
     roles: [
       {
         title: "Research Intern",
@@ -85,6 +74,7 @@ export const jobs: {
     company: "IIT Delhi",
     place: "New Delhi",
     span: "2019",
+    kind: "research",
     roles: [
       {
         title: "Project Trainee",
@@ -183,13 +173,79 @@ export const papers: {
   },
 ];
 
-export const skills: [string, string[]][] = [
-  ["Languages", ["C", "C++", "Python", "Shell", "Rust"]],
-  ["Kernel", ["Device drivers", "Kernel modules", "DMA", "NTB", "Platform bring-up"]],
-  ["Network OS", ["SONiC", "Junos EVO"]],
-  ["Embedded", ["Zephyr RTOS", "ARM Cortex-M4", "Device tree", "I2C", "SPI"]],
-  ["Tools", ["Yocto Project", "Git", "GDB", "ftrace", "QEMU"]],
-  ["AI and vision", ["PyTorch", "TensorFlow", "3D point clouds", "Unsupervised learning"]],
+export const skills: { name: string; icon: string; items: string[] }[] = [
+  { name: "Languages", icon: "code", items: ["C", "C++", "Python", "Shell", "Rust"] },
+  {
+    name: "Linux and kernel",
+    icon: "terminal",
+    items: ["Device drivers", "Kernel modules", "DMA", "NTB", "Platform bring-up", "Hardware debugging"],
+  },
+  { name: "Network operating systems", icon: "network", items: ["SONiC", "Junos EVO", "QFX-5K switches"] },
+  {
+    name: "Embedded and RTOS",
+    icon: "cpu",
+    items: ["Zephyr RTOS", "ARM Cortex-M4", "Firmware", "Device tree", "I2C", "SPI"],
+  },
+  {
+    name: "AI and computer vision",
+    icon: "brain",
+    items: ["PyTorch", "TensorFlow", "Deep learning", "3D point clouds", "Unsupervised learning"],
+  },
+  { name: "Tools", icon: "wrench", items: ["Yocto Project", "Git", "GDB", "ftrace", "QEMU"] },
+];
+
+export type Visual = "bridge" | "layers" | "sensor" | "cloud" | "pipeline";
+export const projects: {
+  title: string;
+  field: Field;
+  visual: Visual;
+  text: string;
+  tags: string[];
+  meta: string;
+  link?: { label: string; href: string };
+}[] = [
+  {
+    title: "NTB and DMA drivers",
+    field: "kernel",
+    visual: "bridge",
+    text: "Linux drivers for the Non-Transparent Bridge, which lets two servers reach each other's memory over PCIe, and for the DMA engines that move the data. I also built kernel modules to measure transfers across multi-node systems.",
+    tags: ["Linux kernel", "DMA", "NTB", "PCIe"],
+    meta: "AMD, January 2023 to March 2024",
+  },
+  {
+    title: "Zephyr RTOS enablement",
+    field: "firmware",
+    visual: "layers",
+    text: "Ported and enabled Zephyr on an ARM Cortex-M4 co-processor, including its device tree and memory configuration.",
+    tags: ["Zephyr", "ARM", "Device tree"],
+    meta: "AMD, March to December 2022",
+  },
+  {
+    title: "Presence detection sensors",
+    field: "firmware",
+    visual: "sensor",
+    text: "Enabled human presence sensors on Cortex-M4 platforms, with firmware that integrates each sensor and passes its data to the operating system.",
+    tags: ["Firmware", "Sensors", "I2C"],
+    meta: "AMD, July 2021 to December 2022",
+  },
+  {
+    title: "ABD-Net",
+    field: "vision",
+    visual: "cloud",
+    text: "A deep learning model that uses attention to break a 3D point cloud into basic geometric shapes. Published at an ICCV 2021 workshop, with a related patent filing.",
+    tags: ["Deep learning", "3D vision", "Attention"],
+    meta: "CEVI, March to June 2021",
+    link: { label: "Read the paper", href: ABD_PDF },
+  },
+  {
+    title: "Progressive Clustering",
+    field: "vision",
+    visual: "pipeline",
+    text: "An unsupervised framework for datasets that keep growing. It clusters new data as it arrives, even when the mix of classes changes.",
+    tags: ["Unsupervised", "Incremental learning"],
+    meta: "CEVI, January to July 2021",
+    link: { label: "Project page", href: PROGRESSIVE_URL },
+  },
 ];
 
 export const education = [
@@ -205,78 +261,86 @@ export const education = [
   },
 ];
 
-export const writing = [
+export const journals = [
   {
     title: "Handwritten notes",
+    icon: "pencil",
     text: "Daily pages on AI, the Linux kernel, programming, DevOps and math.",
     href: "https://github.com/akshaykumar-gunari/exploring-with-ak-notes",
   },
   {
     title: "AKFitnessSpace",
+    icon: "activity",
     text: "An offline-ready phone app for logging meals, workouts and vitals to a Google Sheet.",
     href: "https://github.com/akshaykumar-gunari/AKFitnessSpace",
   },
   {
     title: "Daily journal",
+    icon: "calendar",
     text: "A small journaling app for thoughts and reflections.",
     href: "https://akshaykumar-gunari.github.io/ak-daily-journal/",
   },
   {
     title: "Weekly journal",
+    icon: "notebook",
     text: "A tracker for fitness, activities and study progress.",
     href: "https://akshaykumar-gunari.github.io/AK-Weekly-Journal/",
   },
 ];
 
-export const timeline: { year: string; items: { when: string; what: string; field?: Field }[] }[] = [
-  {
-    year: "2025",
-    items: [{ when: "July", what: "Became Software Engineer 3 at HPE Juniper Networks", field: "kernel" }],
-  },
+export type MilestoneKind = "work" | "study" | "award" | "research";
+export const milestones: { year: string; items: { when: string; what: string; kind: MilestoneKind }[] }[] = [
+  { year: "2025", items: [{ when: "Jul", what: "Became Software Engineer 3 at HPE Juniper Networks", kind: "work" }] },
   {
     year: "2024",
     items: [
-      { when: "May", what: "Started the M.Tech in AI and ML at BITS Pilani", field: "vision" },
-      { when: "March", what: "Joined Juniper Networks as Software Engineer 2", field: "kernel" },
+      { when: "May", what: "Started the M.Tech in AI and ML at BITS Pilani", kind: "study" },
+      { when: "Mar", what: "Joined Juniper Networks as Software Engineer 2", kind: "work" },
     ],
   },
   {
     year: "2023",
     items: [
-      { when: "May", what: "Promoted to System Software Designer 2 at AMD", field: "kernel" },
-      { when: "January", what: "Moved to AMD's Linux platform drivers team", field: "kernel" },
+      { when: "May", what: "Promoted to System Software Designer 2 at AMD", kind: "work" },
+      { when: "Jan", what: "Moved to AMD's Linux platform drivers team", kind: "work" },
     ],
   },
   {
     year: "2022",
     items: [
-      { when: "December", what: "Second Spotlight Award at AMD", field: "firmware" },
-      { when: "May", what: "First patent filed from CEVI, on 3D point cloud decomposition", field: "vision" },
-      { when: "January", what: "Progressive Clustering accepted at ICPRAI", field: "vision" },
+      { when: "Dec", what: "Second Spotlight Award at AMD", kind: "award" },
+      { when: "May", what: "First patent filed from CEVI", kind: "research" },
+      { when: "Jan", what: "Progressive Clustering accepted at ICPRAI", kind: "research" },
     ],
   },
   {
     year: "2021",
     items: [
-      { when: "December", what: "First Spotlight Award at AMD", field: "firmware" },
-      { when: "August", what: "ABD-Net accepted at the ICCV StruCo3D workshop", field: "vision" },
-      { when: "July", what: "Joined AMD as System Software Designer 1", field: "firmware" },
-      { when: "March", what: "Started the research internship at CEVI", field: "vision" },
+      { when: "Dec", what: "First Spotlight Award at AMD", kind: "award" },
+      { when: "Aug", what: "ABD-Net accepted at an ICCV workshop", kind: "research" },
+      { when: "Jul", what: "Joined AMD as System Software Designer 1", kind: "work" },
+      { when: "Mar", what: "Started the research internship at CEVI", kind: "research" },
     ],
   },
   {
     year: "2020",
     items: [
-      { when: "September", what: "First two research papers accepted", field: "vision" },
-      { when: "July", what: "Took the undergraduate research course at CEVI", field: "vision" },
+      { when: "Sep", what: "First two research papers accepted", kind: "research" },
+      { when: "Jul", what: "Took the undergraduate research course at CEVI", kind: "study" },
     ],
   },
   {
     year: "2019",
     items: [
-      { when: "December", what: "Joined CEVI at KLE Tech", field: "vision" },
-      { when: "June", what: "Interned at IIT Delhi", field: "vision" },
+      { when: "Dec", what: "Joined CEVI at KLE Tech", kind: "research" },
+      { when: "Jun", what: "Interned at IIT Delhi", kind: "research" },
     ],
   },
-  { year: "2017", items: [{ when: "August", what: "Started the B.E. at KLE Technological University" }] },
+  {
+    year: "2017",
+    items: [
+      { when: "Aug", what: "Started the B.E. at KLE Technological University", kind: "study" },
+      { when: "May", what: "Completed PUC at Chetan PU Science College, Hubli", kind: "study" },
+    ],
+  },
 ];
