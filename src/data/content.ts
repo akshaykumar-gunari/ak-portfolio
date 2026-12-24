@@ -238,6 +238,14 @@ export const projects: {
     link: { label: "Read the paper", href: ABD_PDF },
   },
   {
+    title: "Adaptive Progressive Clustering",
+    field: "vision",
+    visual: "pipeline",
+    text: "My M.Tech dissertation, which extends Progressive Clustering. It clusters streaming image data, detects concept drift and adds new clusters without re-clustering from scratch. On MNIST and Fashion-MNIST it kept 90 to 97% of batch clustering performance, and it works as a plug-in for k-means, DEC, IDEC, DCEC and DEC-DA.",
+    tags: ["Unsupervised", "Continual learning", "Concept drift"],
+    meta: "M.Tech dissertation, October 2025 to January 2026",
+  },
+  {
     title: "Progressive Clustering",
     field: "vision",
     visual: "pipeline",
@@ -252,7 +260,7 @@ export const education = [
   {
     degree: "M.Tech, Artificial Intelligence and Machine Learning",
     school: "BITS Pilani",
-    dates: "2024 to 2026",
+    dates: "2024 to 2026, dissertation on Adaptive Progressive Clustering",
   },
   {
     degree: "B.E., Computer Science and Engineering",
@@ -290,6 +298,13 @@ export const journals = [
 
 export type MilestoneKind = "work" | "study" | "award" | "research";
 export const milestones: { year: string; items: { when: string; what: string; kind: MilestoneKind }[] }[] = [
+  {
+    year: "2026",
+    items: [
+      { when: "Aug", what: "Completed the M.Tech in AI and ML at BITS Pilani", kind: "study" },
+      { when: "Jan", what: "Submitted the M.Tech dissertation on Adaptive Progressive Clustering", kind: "research" },
+    ],
+  },
   { year: "2025", items: [{ when: "Jul", what: "Became Software Engineer 3 at HPE Juniper Networks", kind: "work" }] },
   {
     year: "2024",
